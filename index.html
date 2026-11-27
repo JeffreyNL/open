@@ -7,7 +7,7 @@
 <title>Open in Obsidian</title>
 <!--
   FOS question 303: Claude Desktop opens an https link in the browser, but not an obsidian:// link.
-  This page turns https://<host>/open/#<path in the vault> into obsidian://open?vault=JOOS&file=<path>.
+  This page turns https://<host>/open/#<path in the vault> into obsidian://open?vault=FOS&file=<path> (the vault is named FOS since the B11 move, decision 453; `?vault=` before the `#` names another).
   The path is in the fragment (after #), which a browser never sends to the server, so the host
   only ever serves this empty page. No styling of its own: no colour or font outside the house
   style (Q12).
@@ -19,7 +19,7 @@
 <p><code id="path"></code></p>
 <script>
   const params = new URLSearchParams(location.search);
-  const vault = params.get("vault") || "JOOS";
+  const vault = params.get("vault") || "FOS";
   const raw = location.hash.slice(1);
   const link = document.getElementById("open");
   let path = "";
